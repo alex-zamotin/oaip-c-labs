@@ -1,0 +1,22 @@
+# Единые переносы строк для совместимости
+* text=auto eol=lf
+
+*.c text eol=lf
+*.h text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Файлы проектов Visual Studio по стандарту
+*.sln text eol=crlf
+*.slnx text eol=crlf
+*.vcxproj text eol=crlf
+*.filters text eol=crlf
+
+# Бинарные файлы и изображения
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
