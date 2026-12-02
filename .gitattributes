@@ -1,4 +1,4 @@
-# Единые переносы строк для совместимости
+# Uniform line breaks for cross-platform support
 * text=auto eol=lf
 
 *.c text eol=lf
@@ -8,13 +8,13 @@
 .gitignore text eol=lf
 .gitattributes text eol=lf
 
-# Файлы проектов Visual Studio по стандарту
+# Visual Studio project files to standard
 *.sln text eol=crlf
 *.slnx text eol=crlf
 *.vcxproj text eol=crlf
 *.filters text eol=crlf
 
-# Бинарные файлы и изображения
+# Binary files and images
 *.bin binary
 *.png binary
 *.jpg binary

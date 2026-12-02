@@ -1,4 +1,4 @@
-# Локальные кеши и папки сборки Visual Studio
+# Local caches and Visual Studio build folders
 .vs/
 x64/
 x86/
@@ -6,7 +6,7 @@ Debug/
 Release/
 *.vcxproj.user
 
-# Временные файлы компиляции и отладки
+# Temporary compilation and debugging files
 *.exe
 *.obj
 *.pdb
@@ -16,10 +16,10 @@ Release/
 *.log
 *.cod
 
-# Выходные файлы лабораторных
+# Output files of labs
 data/output/*
 !data/output/.gitkeep
 
-# Системные файлы
+# System files
 Thumbs.db
 .DS_Store
