@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="oaip_console/oaip_console.vcxproj" />
+  <Project Path="oaip_console/oaip_console.vcxproj" Id="7128e3a5-dd81-451d-bbcc-094c7c021915" />
 </Solution>

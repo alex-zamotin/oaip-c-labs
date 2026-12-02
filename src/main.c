@@ -1,0 +1,28 @@
+#include "../include/core/platform.h"
+#include <stdio.h>
+
+int main(void) {
+	console_init();
+
+	int choice = -1;
+	do {
+		console_clear();
+		printf("ОАиП (C + WinApi) - Сборник лабораторных работ (Вариант %d):\n", STUDENT_VARIANT);
+		printf("1. ЛР №1: Консольный ввод/вывод и линейные расчёты;\n");
+		printf("0. Выход из программы.\n");
+		
+		choice = input_int("Выбор операции >>> ");
+
+		switch (choice) {
+		case 0:
+			printf("\nВыход из программы.\n");
+			break;
+		default:
+			printf("\nОшибка! Выберите один из предложенных пунктов меню.\n");
+			console_pause();
+			break;
+		}
+	} while (choice != 0);
+	
+	return 0;
+}
