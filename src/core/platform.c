@@ -12,7 +12,7 @@
 	#include <locale.h>
 #endif
 
-/* Configure UTF-8 console encoding and seed random number generation */
+/* Set console encoding to UTF-8 and initialize the random seed */
 void console_init(void) {
 #ifdef _WIN32
 	SetConsoleCP(CP_UTF8);
@@ -23,7 +23,7 @@ void console_init(void) {
 	srand((unsigned int)time(NULL));
 }
 
-/* Clear terminal screen */
+/* Clear the terminal screen using OS-specific commands */
 void console_clear(void) {
 #ifdef _WIN32
 	system("cls");
@@ -32,33 +32,29 @@ void console_clear(void) {
 #endif 
 }
 
-/* Flush input buffer and wait for the Enter key */
+/* Block execution until the Enter key is pressed, ignoring other keys */
 void console_pause(void) {
-	int ch;
-	while ((ch = getchar()) != '\n' && ch != EOF) {}
-
 	printf("\nНажмите Enter, чтобы продолжить...");
 	fflush(stdout);
 
 #ifdef _WIN32
-	// Enter key code in Windows console
 	while (_getch() != '\r') {}
 #else
-	// Disable canonical mode and echo in Unix terminal
+	// Disable line buffering and character echo in Unix terminal 
 	system("stty -icanon -echo");
 	while (getchar() != '\n') {}
 	system("stty icanon echo");
-#endif 
+#endif
 
 	printf("\n");
 }
 
-/* Read the integer safely, retrying on invalid characters */
+/* Prompt for an integer until valid input */
 int input_int(const char* prompt) {
 	int value = 0;
 	while (1) {
 		printf("%s", prompt);
-		if (scanf("%d", &value) == 1) {
+		if (scanf("%d", &value) == 1 && getchar() == '\n') {
 			return value;
 		}
 		printf("Ошибка: введите целое число.\n");
@@ -67,12 +63,12 @@ int input_int(const char* prompt) {
 	}
 }
 
-/* Read the floating-point number safely, retrying on invalid characters */
+/* Prompt for a floating-point number until valid input */
 double input_double(const char* prompt) {
 	double value = 0.0;
 	while (1) {
 		printf("%s", prompt);
-		if (scanf("%lf", &value) == 1) {
+		if (scanf("%lf", &value) == 1 && getchar() == '\n') {
 			return value;
 		}
 		printf("Ошибка: введите вещественное (дробное) число.\n");
