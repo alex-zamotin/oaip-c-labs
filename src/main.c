@@ -1,19 +1,24 @@
 #include "../include/core/platform.h"
+#include "../include/labs/lab01.h"
 #include <stdio.h>
 
+/* Main entry point and top-level menu for console laboratory works */
 int main(void) {
 	console_init();
 
 	int choice = -1;
 	do {
 		console_clear();
-		printf("ОАиП (C + WinApi) - Сборник лабораторных работ (Вариант %d):\n", STUDENT_VARIANT);
-		printf("1. ЛР №1: Консольный ввод/вывод и линейные расчёты;\n");
-		printf("0. Выход из программы.\n");
+		printf("ОАиП (C + WinAPI) - Сборник лабораторных работ (Вариант %d):\n", STUDENT_VARIANT);
+		printf("1. ЛР №1: Консольный ввод/вывод и линейные расчёты\n");
+		printf("0. Выход из программы\n");
 		
 		choice = input_int("Выбор операции >>> ");
 
 		switch (choice) {
+		case 1:
+			run_lab01();
+			break;
 		case 0:
 			printf("\nВыход из программы.\n");
 			break;
