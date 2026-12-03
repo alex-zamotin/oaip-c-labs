@@ -1,5 +1,5 @@
 #include "../../include/core/platform.h"
-#include "../../include/labs/lab01.h"
+#include "../../include/labs/lab_01.h"
 #include <stdio.h>
 #include <math.h>
 
@@ -11,8 +11,9 @@ static void task_triangle_area(void);
 static void task_kinetic_energy(void);
 static void task_trip_fuel(void);
 
-/* Entry point for laboratory work №1 */
-void run_lab01(void) {
+/* Entry point for Laboratory Work #1: Console input/output 
+	and linear calculations */
+void run_lab_01(void) {
 	int choice = -1;
 	do {
 		console_clear();
@@ -67,7 +68,8 @@ void run_lab01(void) {
 	} while (choice != 0);
 }
 
-/* Tasks 1.1.1 - 1.1.3: Formatted student info output (forward & reverse order) */
+/* Tasks 1.1.1 - 1.1.3: Formatted student info output 
+	(forward & reverse order) */
 static void task_student_info(void) {
 	printf("\nЗадачи 1.1.1 - 1.1.3: Информация о студенте\n");
 	printf("Прямой порядок:\n");
@@ -129,18 +131,21 @@ static void task_apartment(void) {
 	double months = total_cost / monthly_savings;
 
 	printf("Полная стоимость квартиры: %.2f руб.\n", total_cost);
-	printf("Ежемесячные накопления (50%% зарплаты): %.2f руб.\n", monthly_savings);
+	printf("Ежемесячные накопления (50%% зарплаты): %.2f руб.\n", 
+		monthly_savings);
 	printf("Срок накопления: %.1f мес. (%.1f лет)\n", months, months / 12.0);
 }
 
-/* Task 1.2.5: Heron's formula for triangle area */
+/* Task 1.2.5: Calculate triangle area using Heron's formula */
 static void task_triangle_area(void) {
-	printf("\nЗадача 1.2.5 (Математика): Площадь треугольника по формуле Герона\n");
+	printf("\nЗадача 1.2.5 (Математика): "
+		"Площадь треугольника по формуле Герона\n");
 	double a = input_double("Сторона a: ");
 	double b = input_double("Сторона b: ");
 	double c = input_double("Сторона c: ");
 
-	if (a <= 0.0 || b <= 0.0 || c <= 0.0 || (a + b <= c) || (a + c <= b) || (b + c <= a)) {
+	if (a <= 0.0 || b <= 0.0 || c <= 0.0 ||
+		(a + b <= c) || (a + c <= b) || (b + c <= a)) {
 		printf("Ошибка: треугольник с такими сторонами не существует.\n");
 		return;
 	}
@@ -150,16 +155,17 @@ static void task_triangle_area(void) {
 	printf("Полупериметр p = %.2f, площадь S = %.3f кв. ед.\n", p, area);
 }
 
-/* Task 1.2.6: Kinetic energy & braking distance */
+/* Task 1.2.6: Calculate vehicle kinetic energy and minimum braking distance */
 static void task_kinetic_energy(void) {
 	const double g = 9.8;
 
 	printf("\nЗадача 1.2.6 (Физика): Кинетическая энергия и тормозной путь\n");
 	double mass = input_double("Введите массу автомобиля (кг): ");
 	double speed_kmh = input_double("Введите скорость (км/ч): ");
-	double mu = input_double("Введите коэффициент трения (например, 0.7 для сухого асфальта): ");
+	double mu = input_double(
+		"Введите коэффициент трения (например, 0.7 для сухого асфальта): ");
 
-	if (mass <= 0.0 || speed_kmh < 0.0 || mu <= 0.0) {
+	if (mass <= 0.0 || speed_kmh <= 0.0 || mu <= 0.0) {
 		printf("Ошибка: значения должны быть положительными.\n");
 		return;
 	}
@@ -173,7 +179,7 @@ static void task_kinetic_energy(void) {
 	printf("Минимальный тормозной путь: %.2f м\n", braking_dist);
 }
 
-/* Task 1.2.7: Trip fuel cost calculation */
+/* Task 1.2.7: Calculate total fuel required and trip cost */
 static void task_trip_fuel(void) {
 	printf("\nЗадача 1.2.7 (Экономика): Расчёт стоимости поездки на авто\n");
 	double distance = input_double("Расстояние поездки (км): ");

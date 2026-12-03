@@ -140,11 +140,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="..\..\include\core\platform.h" />
-    <ClInclude Include="..\..\include\labs\lab01.h" />
+    <ClInclude Include="..\..\include\labs\lab_01.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\src\core\platform.c" />
-    <ClCompile Include="..\..\src\labs\lab01.c" />
+    <ClCompile Include="..\..\src\labs\lab_01.c" />
     <ClCompile Include="..\..\src\main.c" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
