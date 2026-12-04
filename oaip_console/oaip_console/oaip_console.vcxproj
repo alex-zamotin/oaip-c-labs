@@ -139,12 +139,20 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\include\adt\queue.h" />
+    <ClInclude Include="..\..\include\adt\sort_strings.h" />
+    <ClInclude Include="..\..\include\adt\stack.h" />
     <ClInclude Include="..\..\include\core\platform.h" />
     <ClInclude Include="..\..\include\labs\lab_01.h" />
+    <ClInclude Include="..\..\include\labs\lab_13.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\src\adt\queue_list.c" />
+    <ClCompile Include="..\..\src\adt\sort_strings.c" />
+    <ClCompile Include="..\..\src\adt\stack_array.c" />
     <ClCompile Include="..\..\src\core\platform.c" />
     <ClCompile Include="..\..\src\labs\lab_01.c" />
+    <ClCompile Include="..\..\src\labs\lab_13.c" />
     <ClCompile Include="..\..\src\main.c" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

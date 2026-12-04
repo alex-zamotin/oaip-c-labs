@@ -16,8 +16,10 @@ Release/
 *.log
 *.cod
 
-# Output files of labs
+# Input and output files of labs
+data/input/*
 data/output/*
+!data/input/.gitkeep
 !data/output/.gitkeep
 
 # System files
